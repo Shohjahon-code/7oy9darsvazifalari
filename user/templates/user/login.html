@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Kirish — ShopStyle{% endblock %}
+{% block hero %}{% endblock %}
+
+{% block main %}
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 24px 60px;background:var(--bg);">
+  <div style="width:100%;max-width:420px;">
+
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:36px;">
+      <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--primary-light));display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;">🛍️</div>
+      <h1 style="font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:8px;">Xush kelibsiz!</h1>
+      <p style="color:var(--muted);font-size:14px;">Hisobingizga kiring</p>
+    </div>
+
+    <!-- Card -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:36px;">
+      {% if messages %}
+        {% for msg in messages %}
+        <div style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:20px;">
+          {{ msg }}
+        </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom:18px;">
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;">Foydalanuvchi nomi</label>
+          <input type="text" name="username" required placeholder="username"
+            style="width:100%;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:#fff;font-size:14px;">
+        </div>
+        <div style="margin-bottom:24px;">
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;">Parol</label>
+          <input type="password" name="password" required placeholder="••••••••"
+            style="width:100%;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:#fff;font-size:14px;">
+        </div>
+        <button type="submit"
+          style="width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">
+          Kirish <i class="fas fa-arrow-right" style="margin-left:8px;"></i>
+        </button>
+      </form>
+
+      <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:20px;">
+        Hisob yo'qmi? <a href="{% url 'register' %}" style="color:var(--primary-light);font-weight:600;text-decoration:none;">Ro'yxatdan o'ting</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}
